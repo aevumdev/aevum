@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AEVUM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #faf8f3;
+        --bg-raise: #ffffff;
+        --bg-sink: #f0ece2;
+        --ink: #1a1712;
+        --ink-2: #4c463c;
+        --ink-3: #7d7668;
+        --line: #ddd6c6;
+        --line-strong: #b9b09a;
+        --accent: #b23c17;
+        --accent-ink: #93300f;
+        --accent-soft: #f7e3d8;
+        --good: #2e7d46;
+        --bad: #b3261e;
+        --code-bg: #171410;
+        --code-ink: #ece5d3;
+        --code-dim: #9a917c;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131110;
+          --bg-raise: #1d1a17;
+          --bg-sink: #0d0c0b;
+          --ink: #ede8dc;
+          --ink-2: #c6bfae;
+          --ink-3: #948c7a;
+          --line: #37312a;
+          --line-strong: #574e40;
+          --accent: #e87a4d;
+          --accent-ink: #f0956c;
+          --accent-soft: #3a241a;
+          --good: #6fce8f;
+          --bad: #f0837c;
+          --code-bg: #0a0908;
+          --code-ink: #ece5d3;
+          --code-dim: #8d8471;
+        }
+      }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--accent-ink); text-underline-offset: 3px; }
+      a:hover { color: var(--accent); }
+
+      /* ---------- nav ---------- */
+      nav.topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1080px; margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; gap: 8px; min-height: 56px;
+        overflow-x: auto; scrollbar-width: none;
+      }
+      .topbar-in::-webkit-scrollbar { display: none; }
+      .brand {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        letter-spacing: .22em; font-size: 15px; color: var(--ink);
+        text-decoration: none; margin-right: 14px; white-space: nowrap;
+        padding: 10px 0;
+      }
+      .brand em { color: var(--accent); font-style: normal; }
+      .topbar a.navlink {
+        color: var(--ink-2); text-decoration: none; font-size: 14.5px;
+        padding: 10px 10px; white-space: nowrap; min-height: 44px;
+        display: inline-flex; align-items: center;
+      }
+      .topbar a.navlink:hover { color: var(--accent-ink); }
+      .topbar .spacer { flex: 1; }
+      .stage-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 4px 10px; color: var(--ink-2); white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .stage-tag { display: none; }
+        .topbar-in { flex-wrap: wrap; overflow-x: visible; row-gap: 0; padding-top: 4px; padding-bottom: 4px; }
+        .topbar a.navlink { padding: 8px 8px; min-height: 40px; }
+        .brand { margin-right: 6px; }
+      }
+
+      main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 72px 0 8px; scroll-margin-top: 72px; }
+      .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+      .sec-num {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px;
+        color: var(--accent); font-weight: 600; letter-spacing: .08em;
+      }
+      h2 {
+        font-size: clamp(28px, 4.4vw, 40px); line-height: 1.15;
+        margin: 0; font-weight: 700; letter-spacing: -0.01em;
+      }
+      .sec-lede { color: var(--ink-2); max-width: 640px; margin: 10px 0 30px; font-size: 17.5px; }
+      h3 { font-size: 19px; margin: 0 0 6px; font-weight: 600; }
+      p { margin: 0 0 14px; }
+      .rule { border: none; border-top: 1px solid var(--line); margin: 64px 0 0; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 84px 0 30px; }
+      .hero .etym {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+        color: var(--ink-3); letter-spacing: .04em; margin-bottom: 18px;
+      }
+      .hero .etym b { color: var(--accent); font-weight: 600; }
+      h1.wordmark {
+        font-size: clamp(64px, 15vw, 148px); line-height: .95;
+        margin: 0 0 8px; font-weight: 700; letter-spacing: .015em;
+      }
+      .hero .claim {
+        font-family: "IBM Plex Serif", serif;
+        font-size: clamp(24px, 4.2vw, 38px); line-height: 1.25;
+        margin: 14px 0 18px; max-width: 760px; font-weight: 400;
+      }
+      .hero .claim i { color: var(--accent-ink); }
+      .hero .sub { color: var(--ink-2); max-width: 640px; font-size: 18px; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 44px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Sans", sans-serif; font-size: 15.5px; font-weight: 600;
+        padding: 10px 20px; border-radius: var(--radius); cursor: pointer;
+        border: 1px solid var(--ink); text-decoration: none;
+        background: var(--ink); color: var(--bg);
+        transition: transform .12s ease, background .12s ease;
+        min-height: 44px;
+      }
+      .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn.ghost:hover { border-color: var(--accent); color: var(--accent-ink); background: transparent; }
+      .btn.small { font-size: 14px; padding: 6px 14px; min-height: 38px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .btn:disabled:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .spec-strip {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--bg-raise); overflow: hidden;
+      }
+      .spec-strip > div { padding: 16px 18px; border-right: 1px solid var(--line); }
+      .spec-strip > div:last-child { border-right: none; }
+      .spec-strip .k {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+        letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 5px;
+      }
+      .spec-strip .v { font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+      @media (max-width: 760px) {
+        .spec-strip { grid-template-columns: 1fr 1fr; }
+        .spec-strip > div:nth-child(2) { border-right: none; }
+        .spec-strip > div:nth-child(1), .spec-strip > div:nth-child(2) { border-bottom: 1px solid var(--line); }
+      }
+
+      /* ---------- editorial rows ---------- */
+      .rows { border-top: 1px solid var(--line); }
+      .row-item {
+        display: grid; grid-template-columns: 64px 1fr 1.2fr; gap: 20px;
+        padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start;
+      }
+      .row-item .idx {
+        font-family: "IBM Plex Mono", monospace; color: var(--accent);
+        font-size: 15px; font-weight: 600; padding-top: 3px;
+      }
+      .row-item p { color: var(--ink-2); margin: 0; }
+      @media (max-width: 700px) {
+        .row-item { grid-template-columns: 40px 1fr; }
+        .row-item p { grid-column: 2; }
+      }
+
+      /* ---------- code block ---------- */
+      .codeblock {
+        background: var(--code-bg); color: var(--code-ink);
+        border-radius: var(--radius); padding: 20px 22px;
+        font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.65;
+        overflow-x: auto; margin: 22px 0;
+      }
+      .codeblock .cm { color: var(--code-dim); }
+      .codeblock .kw { color: #e8a37c; }
+      .code-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3);
+        letter-spacing: .06em; margin-bottom: -12px;
+      }
+
+      /* ---------- two-col ---------- */
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+      @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+      .cols p { color: var(--ink-2); }
+      .cols p b, .cols li b { color: var(--ink); }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; color: var(--ink-2); }
+      ul.tight li { margin-bottom: 7px; }
+
+      /* ---------- demo ---------- */
+      .demo-shell {
+        border: 1px solid var(--line-strong); border-radius: 14px;
+        background: var(--bg-raise); overflow: hidden; margin-top: 8px;
+      }
+      .demo-tabs {
+        display: flex; border-bottom: 1px solid var(--line); background: var(--bg-sink);
+      }
+      .demo-tabs button {
+        flex: 1; appearance: none; border: none; background: transparent;
+        font-family: "IBM Plex Sans", sans-serif; font-size: 15px; font-weight: 600;
+        color: var(--ink-3); padding: 14px 10px; cursor: pointer; min-height: 52px;
+        border-bottom: 3px solid transparent;
+      }
+      .demo-tabs button[aria-selected="true"] {
+        color: var(--ink); border-bottom-color: var(--accent); background: var(--bg-raise);
+      }
+      .demo-pane { padding: 24px; }
+      @media (max-width: 600px) { .demo-pane { padding: 18px 14px; } }
+      .demo-pane[hidden] { display: none; }
+      .demo-intro { color: var(--ink-2); max-width: 680px; margin-bottom: 20px; }
+      .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+        border: 1px solid var(--line-strong); background: var(--bg);
+        color: var(--ink-2); border-radius: 999px; padding: 7px 14px;
+        cursor: pointer; min-height: 38px;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+      .term-screen {
+        background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius);
+        padding: 20px; font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(14px, 2.6vw, 17px); line-height: 1.6;
+        min-height: 96px; display: flex; align-items: center;
+        word-break: break-word; overflow-wrap: anywhere;
+      }
+      .term-screen .done { color: #8fd6a4; font-weight: 600; }
+      .step-note {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+        color: var(--ink-2); min-height: 24px; margin: 12px 2px 16px;
+      }
+      .step-note b { color: var(--accent-ink); }
+      .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .counter-badge {
+        margin-left: auto; font-family: "IBM Plex Mono", monospace;
+        font-size: 13px; color: var(--ink-3);
+      }
+      .counter-badge b { color: var(--ink); font-size: 15px; }
+
+      /* mesh demo */
+      .mesh-status {
+        display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline;
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 18px; background: var(--bg); margin-bottom: 18px;
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+      }
+      .mesh-status .alive { color: var(--good); font-weight: 600; }
+      .mesh-status .dormant { color: var(--accent-ink); font-weight: 600; }
+      .mesh-status .lost { color: var(--bad); font-weight: 600; }
+      .app-panel {
+        border: 1px dashed var(--line-strong); border-radius: var(--radius);
+        padding: 18px; margin-bottom: 20px; background: var(--bg);
+      }
+      .app-panel h4 { margin: 0 0 4px; font-size: 16px; }
+      .app-panel .app-sub { color: var(--ink-3); font-size: 13.5px; font-family: "IBM Plex Mono", monospace; margin-bottom: 14px; }
+      .big-counter {
+        font-family: "IBM Plex Mono", monospace; font-size: 44px; font-weight: 600;
+        line-height: 1; margin: 6px 0 14px;
+      }
+      .guestbook { list-style: none; margin: 14px 0 0; padding: 0; }
+      .guestbook li {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+        padding: 7px 0; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      .guestbook .sig { color: var(--ink-3); }
+      .guestbook .empty { color: var(--ink-3); border-top: none; }
+      .sign-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .sign-row input {
+        flex: 1 1 200px; font-family: "IBM Plex Sans", sans-serif; font-size: 15px;
+        padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+        background: var(--bg-raise); color: var(--ink); min-height: 44px;
+      }
+      .peer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 800px) { .peer-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .peer-grid { grid-template-columns: 1fr; } }
+      .peer {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 16px; background: var(--bg); transition: opacity .15s ease;
+      }
+      .peer.off { opacity: .55; }
+      .peer .p-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
+      .peer.off .dot { background: var(--ink-3); }
+      .peer .p-name { font-weight: 600; font-size: 14.5px; }
+      .peer .p-region { color: var(--ink-3); font-size: 12.5px; font-family: "IBM Plex Mono", monospace; }
+      .peer dl {
+        margin: 0 0 12px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        color: var(--ink-2); display: grid; grid-template-columns: auto 1fr; gap: 2px 10px;
+      }
+      .peer dl dt { color: var(--ink-3); }
+      .peer dl dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+      .peer .p-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mini-btn {
+        font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 500;
+        border: 1px solid var(--line-strong); background: var(--bg-raise); color: var(--ink);
+        border-radius: 7px; padding: 6px 11px; cursor: pointer; min-height: 36px;
+      }
+      .mini-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .mini-btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+      .logbox {
+        margin-top: 20px; background: var(--code-bg); color: var(--code-ink);
+        border-radius: var(--radius); padding: 16px 18px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.8px; line-height: 1.75;
+        height: 168px; overflow-y: auto;
+      }
+      .logbox .lt { color: var(--code-dim); }
+      .logbox .ok { color: #8fd6a4; }
+      .logbox .warn { color: #e8a37c; }
+
+      /* ---------- litepaper ---------- */
+      .paper {
+        background: var(--bg-raise); border: 1px solid var(--line);
+        border-radius: 14px; padding: clamp(24px, 5vw, 56px);
+        font-family: "IBM Plex Serif", serif; font-size: 17.5px; line-height: 1.75;
+      }
+      .paper .p-title { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
+      .paper .p-meta { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-3); margin-bottom: 28px; }
+      .paper h4 {
+        font-family: "IBM Plex Sans", sans-serif; font-size: 18px; font-weight: 700;
+        margin: 34px 0 8px; letter-spacing: -0.01em;
+      }
+      .paper h4:first-of-type { margin-top: 8px; }
+      .paper p { color: var(--ink); margin: 0 0 13px; }
+      .paper .abstract { border-left: 3px solid var(--accent); padding-left: 18px; }
+      .paper ul { margin: 0 0 13px; padding-left: 22px; }
+      .paper li { margin-bottom: 6px; }
+      .paper code {
+        font-family: "IBM Plex Mono", monospace; font-size: .86em;
+        background: var(--bg-sink); padding: 1px 5px; border-radius: 4px;
+      }
+      .paper-bar {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px;
+      }
+      .paper-bar .note { color: var(--ink-3); font-size: 14px; font-family: "IBM Plex Mono", monospace; }
+
+      /* ---------- roadmap ---------- */
+      .road { border-top: 1px solid var(--line); }
+      .road-item {
+        display: grid; grid-template-columns: 150px 1fr; gap: 20px;
+        padding: 22px 0; border-bottom: 1px solid var(--line);
+      }
+      .road-item .phase {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        color: var(--accent-ink); padding-top: 4px;
+      }
+      .road-item .phase .st { display: block; color: var(--ink-3); font-weight: 400; margin-top: 3px; font-size: 12px; }
+      .road-item p { color: var(--ink-2); margin: 4px 0 0; }
+      @media (max-width: 600px) { .road-item { grid-template-columns: 1fr; gap: 4px; } }
+
+      footer {
+        margin-top: 90px; border-top: 1px solid var(--line);
+        padding: 34px 0 60px; color: var(--ink-3); font-size: 14.5px;
+      }
+      footer .f-in { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      footer p { max-width: 680px; }
+    </style>
+  </head>
+  <body>
+    <nav class="topbar" aria-label="Sections">
+      <div class="topbar-in">
+        <a class="brand" href="#top">AEVUM<em>.</em></a>
+        <a class="navlink" href="#why">Why</a>
+        <a class="navlink" href="#how">How it works</a>
+        <a class="navlink" href="#demo">Demo</a>
+        <a class="navlink" href="#litepaper">Litepaper</a>
+        <a class="navlink" href="#roadmap">Roadmap</a>
+        <span class="spacer"></span>
+        <span class="stage-tag">CONCEPT · v0.1</span>
+      </div>
+    </nav>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <p class="etym"><b>aevum</b> · Latin, noun — eternity; an age that does not end.</p>
+        <h1 class="wordmark">AEVUM</h1>
+        <p class="claim">A peer-to-peer computer for software that <i>never dies</i>.</p>
+        <p class="sub">
+          AEVUM is a decentralized network where applications are pure functions, replicated
+          across thousands of independent peers. There is no server to shut down, no company
+          to fold, no admin key to lose. Deploy an app once, and the network keeps it
+          running — signed with cryptography designed to survive the quantum era.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#demo">Try the live demo</a>
+          <a class="btn ghost" href="#litepaper">Read the litepaper</a>
+        </div>
+        <div class="spec-strip" role="list" aria-label="Key properties">
+          <div role="listitem">
+            <div class="k">Runtime</div>
+            <div class="v">Interaction nets — massively parallel by construction</div>
+          </div>
+          <div role="listitem">
+            <div class="k">Signatures</div>
+            <div class="v">Hash-based, post-quantum — no elliptic curves</div>
+          </div>
+          <div role="listitem">
+            <div class="k">Hosting</div>
+            <div class="v">Every peer is a host. No servers, no admins</div>
+          </div>
+          <div role="listitem">
+            <div class="k">Lifetime</div>
+            <div class="v">Apps persist as long as one peer keeps a copy</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= WHY ================= -->
+      <section id="why">
+        <div class="sec-head"><span class="sec-num">01</span><h2>Software today is rented, and the rent comes due</h2></div>
+        <p class="sec-lede">
+          Almost every application you use lives on someone else's computer, under someone
+          else's control. When that arrangement ends, the software ends with it — no matter
+          how many people still depend on it.
+        </p>
+        <div class="rows">
+          <div class="row-item">
+            <span class="idx">a.</span>
+            <h3>Servers get switched off</h3>
+            <p>Startups fold, products get "sunsetted", cloud bills go unpaid. The app was
+            fine; its landlord wasn't. Users lose their tools, their data, and their work —
+            usually with a few weeks' notice.</p>
+          </div>
+          <div class="row-item">
+            <span class="idx">b.</span>
+            <h3>Platforms hold the keys</h3>
+            <p>An API deprecation, an account ban, or a policy change can kill an application
+            overnight. Building on a platform means your software's survival is a line item
+            in someone else's strategy meeting.</p>
+          </div>
+          <div class="row-item">
+            <span class="idx">c.</span>
+            <h3>Today's cryptography has an expiry date</h3>
+            <p>Nearly every blockchain and signing system in use relies on elliptic-curve
+            cryptography, which a sufficiently powerful quantum computer breaks outright.
+            Anything meant to last decades must be signed with post-quantum schemes from
+            day one — not patched in later.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW ================= -->
+      <section id="how">
+        <div class="sec-head"><span class="sec-num">02</span><h2>How AEVUM works</h2></div>
+        <p class="sec-lede">
+          AEVUM borrows its core insight from functional programming: if an application is a
+          pure function, then its entire state is just an expression — and expressions can be
+          copied, verified, and continued by anyone, anywhere.
+        </p>
+        <div class="cols">
+          <div>
+            <h3>1 · Write a function, not a server</h3>
+            <p>An AEVUM app is a single pure function: given its current state and an incoming
+            message, it produces a reply and the next state. No database to administer, no
+            infrastructure to babysit — the program <b>is</b> the state.</p>
+            <h3>2 · Publish it to the mesh</h3>
+            <p>You sign the program with a hash-based post-quantum signature and publish it.
+            Peers gossip it across the network and store it under its content hash, so anyone
+            can fetch it and verify it is exactly the program you released.</p>
+            <h3>3 · The network keeps it alive</h3>
+            <p>Every interaction advances the app on whichever peer receives it, and the new
+            state replicates to the rest. Peers can join, leave, or vanish — as long as one
+            copy of the state survives, the app resumes exactly where it left off.</p>
+          </div>
+          <div>
+            <p class="code-label">ILLUSTRATIVE SYNTAX — A COUNTER THAT LIVES ON THE MESH</p>
+            <div class="codeblock"><span class="cm">-- state and messages are plain values;</span>
+<span class="cm">-- the function below is the whole backend.</span>
+
+<span class="kw">app</span> counter (state : Nat) (msg : Msg) =
+  <span class="kw">case</span> msg <span class="kw">of</span>
+    Inc   -&gt; reply state       (keep (state + 1))
+    Get   -&gt; reply state       (keep state)
+    Reset -&gt; reply <span class="cm">"cleared"</span>  (keep 0)</div>
+            <p>Because the app is a pure function, two peers that start from the same state
+            and see the same signed messages <b>always</b> arrive at the same result. There
+            is nothing to argue about — no consensus lottery, no mining, no staking. Just
+            deterministic computation, replicated.</p>
+            <ul class="tight">
+              <li><b>Interaction-net runtime.</b> Programs compile to interaction nets, a
+              graph-rewriting model where independent parts of a computation reduce in
+              parallel automatically — and the total work is provably optimal for a large
+              class of programs.</li>
+              <li><b>Content-addressed state.</b> Every state is identified by its hash.
+              Fetch it from any peer; verify it yourself.</li>
+              <li><b>Hash-based signatures.</b> Lamport/Winternitz-style one-time signatures
+              built from hash functions only — the same primitives that secure the state
+              hashes, and not known to be weakened by quantum computers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DEMO ================= -->
+      <section id="demo">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Try it: two small demos</h2></div>
+        <p class="sec-lede">
+          AEVUM's network doesn't exist yet — these demos run entirely in your browser and
+          simulate its two core ideas honestly: computation as step-by-step interaction,
+          and an app that survives its hosts.
+        </p>
+
+        <div class="demo-shell">
+          <div class="demo-tabs" role="tablist" aria-label="Demos">
+            <button role="tab" id="tab-reduce" aria-selected="true" aria-controls="pane-reduce">Demo A — The Reduction Machine</button>
+            <button role="tab" id="tab-mesh" aria-selected="false" aria-controls="pane-mesh">Demo B — The App That Won't Die</button>
+          </div>
+
+          <!-- ===== Demo A: reducer ===== -->
+          <div class="demo-pane" id="pane-reduce" role="tabpanel" aria-labelledby="tab-reduce">
+            <p class="demo-intro">
+              On AEVUM, running a program means <b>reducing</b> it: repeatedly applying the
+              one interaction rule — a function meeting its argument — until only a value
+              remains. Pick a program and step through its reduction. Every step is an
+              interaction; on the real network, independent interactions happen in parallel
+              on different peers.
+            </p>
+            <div class="preset-row" role="group" aria-label="Choose a program">
+              <button class="chip" data-preset="double" aria-pressed="true">(λx. x + x) 21</button>
+              <button class="chip" data-preset="twice" aria-pressed="false">twice (λn. n × 3) 5</button>
+              <button class="chip" data-preset="hyp" aria-pressed="false">(λa. λb. a² + b²) 3 4</button>
+            </div>
+            <div class="term-screen" id="termScreen" aria-live="polite"></div>
+            <p class="step-note" id="stepNote">Press <b>Step</b> to fire the next interaction.</p>
+            <div class="demo-controls">
+              <button class="btn small" id="btnStep">Step →</button>
+              <button class="btn small ghost" id="btnRun">Run</button>
+              <button class="btn small ghost" id="btnResetTerm">Reset</button>
+              <span class="counter-badge">interactions fired: <b id="stepCount">0</b></span>
+            </div>
+          </div>
+
+          <!-- ===== Demo B: mesh ===== -->
+          <div class="demo-pane" id="pane-mesh" role="tabpanel" aria-labelledby="tab-mesh" hidden>
+            <p class="demo-intro">
+              Below is one tiny app — a counter with a guestbook — living on a simulated mesh
+              of six peers. Use the app, then start taking peers offline or wiping their
+              copies. The app keeps serving from whoever is left, and returning peers catch
+              up automatically. It only truly dies if <b>every</b> copy of its state is wiped.
+            </p>
+            <div class="mesh-status" aria-live="polite">
+              <span>APP STATUS: <span class="alive" id="appStatus">ALIVE</span></span>
+              <span>peers online: <b id="peersOnline">6 / 6</b></span>
+              <span>interactions served: <b id="servedCount">0</b></span>
+            </div>
+
+            <div class="app-panel">
+              <h4>The Eternal Counter</h4>
+              <p class="app-sub">app id · aevum://counter — state hash <span id="truthHash">—</span></p>
+              <div class="big-counter" id="bigCounter">0</div>
+              <div class="demo-controls">
+                <button class="btn small" id="btnInc">Increment counter</button>
+                <button class="btn small ghost" id="btnResetCounter">Reset to 0</button>
+              </div>
+              <div class="sign-row">
+                <input id="guestInput" type="text" maxlength="48" placeholder="Sign the guestbook — write something short" aria-label="Guestbook message" />
+                <button class="btn small" id="btnSign">Sign guestbook</button>
+              </div>
+              <ul class="guestbook" id="guestbook">
+                <li class="empty">No signatures yet. Yours could outlive us all.</li>
+              </ul>
+            </div>
+
+            <div class="peer-grid" id="peerGrid"></div>
+
+            <div class="logbox" id="meshLog" aria-label="Network log"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LITEPAPER ================= -->
+      <section id="litepaper">
+        <div class="sec-head"><span class="sec-num">04</span><h2>Litepaper</h2></div>
+        <p class="sec-lede">
+          The short version of the design — what AEVUM is, why it is built the way it is,
+          and what has to be true for it to work. Version 0.1, a concept draft open for
+          criticism.
+        </p>
+        <div class="paper-bar">
+          <button class="btn small" id="btnDownloadPaper">Download litepaper (.md)</button>
+          <span class="note">AEVUM Litepaper v0.1 · December 2026 · ~6 min read</span>
+        </div>
+
+        <article class="paper">
+          <h3 class="p-title">AEVUM: A Peer-to-Peer Computer for Software That Never Dies</h3>
+          <p class="p-meta">LITEPAPER v0.1 — CONCEPT DRAFT</p>
+
+          <div class="abstract">
+            <p><b>Abstract.</b> Applications today are tenants: they live on servers owned by
+            someone else and die when that arrangement ends. AEVUM is a proposal for the
+            opposite arrangement — a peer-to-peer computer in which applications are pure
+            functions, replicated across many independent peers, advanced by signed
+            interactions, and identified by the hash of their state. Because an application's
+            state is a self-contained expression, any peer holding a copy can continue it;
+            because interactions are deterministic, all peers converge on the same state
+            without mining, staking, or a consensus lottery. Signatures use hash-based,
+            post-quantum schemes so that software deployed today remains verifiable in the
+            quantum era. This paper describes the model, the runtime, the network, and the
+            open problems.</p>
+          </div>
+
+          <h4>1. The problem: rented computers</h4>
+          <p>The default way to publish software is to rent a computer and keep paying. This
+          creates a single point of failure with a billing address: when the company folds,
+          the product is sunsetted, or the account is closed, the application disappears —
+          along with its users' data and workflows. Blockchains solved a version of this
+          problem for ledgers, but at the cost of global consensus on every transaction and
+          cryptography with a known expiry date. We believe most applications need neither.
+          They need a way to be <em>published</em> the way documents are published: copied,
+          mirrored, and kept alive by whoever finds them valuable.</p>
+
+          <h4>2. Design principles</h4>
+          <ul>
+            <li><b>Programs are values.</b> An application is a pure function from
+            (state, message) to (reply, next state). Its whole being can be hashed, copied,
+            and audited.</li>
+            <li><b>No privileged hosts.</b> Any peer can store, serve, and advance any
+            application. The author has no special powers after publication — no admin key,
+            no kill switch, including ours.</li>
+            <li><b>Determinism over consensus.</b> If computation is deterministic, peers
+            don't vote on results; they check them. Ordering of interactions is established
+            by the application's own signed interaction chain.</li>
+            <li><b>Post-quantum from day one.</b> Identity and authorization use hash-based
+            signatures only. There is no elliptic-curve cryptography anywhere in the stack
+            to retire later.</li>
+            <li><b>Survival is the metric.</b> An application is alive iff at least one peer
+            holds its current state and is willing to serve it. Everything in the design is
+            subordinate to making that condition easy to satisfy.</li>
+          </ul>
+
+          <h4>3. The runtime: interaction nets</h4>
+          <p>AEVUM programs compile to <em>interaction nets</em>, a graph-rewriting model of
+          computation in which evaluation proceeds by local interactions between connected
+          nodes. Interaction nets have three properties that matter here. First, they are
+          <b>confluent</b>: the order in which independent interactions fire does not change
+          the result, which is what makes distributed execution safe. Second, they are
+          <b>inherently parallel</b>: disjoint parts of the graph reduce simultaneously, on
+          different cores or different continents, with no locks and no coordination. Third,
+          they admit <b>optimal reduction</b> for a large class of programs — shared work is
+          never duplicated. A computation is therefore not a process running on a machine;
+          it is a graph that any machine can pick up and keep reducing.</p>
+
+          <h4>4. The network: replication without a center</h4>
+          <p>Peers discover each other through a gossip layer and replicate application
+          states under their content hashes. Publishing an application means releasing its
+          initial state and its code hash; interacting with it means sending a signed
+          message to any peer that holds it. That peer reduces the interaction, records it
+          in the application's hash-chained interaction log, and gossips the new state.
+          Peers that were offline reconcile by comparing log heads and fetching what they
+          missed — the same catch-up demonstrated in Demo B above. Storage is voluntary and
+          reputational in the first design: peers keep what they use and what they are paid
+          to keep (see §6).</p>
+
+          <h4>5. Identity: hash-based signatures</h4>
+          <p>Every author and every interaction is authorized by a hash-based signature in
+          the Lamport/Winternitz family, built from a single hash function and nothing else.
+          These schemes were described in 1979, are well understood, and their security rests
+          on the preimage resistance of the hash function — a property not known to be
+          weakened by quantum algorithms beyond a quadratic speedup, which larger hash
+          outputs absorb. Keys are organized in Merkle trees so that a single published root
+          can authorize many one-time signatures. The trade-off is larger signatures and
+          stateful key management; we accept both, because an identity system for software
+          meant to live for decades cannot rest on assumptions with an expiry date.</p>
+
+          <h4>6. Incentives and the AEVUM token</h4>
+          <p>Peers that store and serve applications spend real resources, and a durable
+          network must pay for them. The intended design is simple: users pay small fees, in
+          the network's token, for interactions and for continued storage of their
+          applications' states; peers earn those fees by verifiably holding state and
+          serving reductions. <b>No AEVUM token has been launched.</b> Supply, distribution,
+          and fee parameters will be published for review before any launch, and nothing in
+          this paper should be read as an offer or a promise of returns.</p>
+
+          <h4>7. Limitations and open problems</h4>
+          <ul>
+            <li><b>Ordering conflicts.</b> Two interactions submitted simultaneously to
+            different peers can fork an application's log. Deterministic merge rules handle
+            many cases (counters, sets, logs), but general applications may need an
+            ordering service — an honest open problem.</li>
+            <li><b>Garbage.</b> A network that never forgets will fill with abandoned state.
+            Rent-based expiry for unpinned state, with archival by any volunteer, is the
+            current direction.</li>
+            <li><b>Privacy.</b> Replicated state is public state. Confidential applications
+            need encryption layers this paper does not specify.</li>
+            <li><b>Key loss.</b> An author who loses their keys loses authorship — there is
+            no recovery desk, by design. This is a feature with sharp edges.</li>
+          </ul>
+
+          <h4>8. Conclusion</h4>
+          <p>AEVUM asks a small question with large consequences: what if publishing software
+          worked like publishing a book — print it once, and let a thousand libraries keep it
+          alive? Pure functions make applications copyable; interaction nets make them
+          continuable by anyone; hash-based signatures make them verifiable forever. The
+          remaining work is engineering and incentives, and it starts with the demos on this
+          page.</p>
+        </article>
+      </section>
+
+      <!-- ================= ROADMAP ================= -->
+      <section id="roadmap">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Roadmap</h2></div>
+        <p class="sec-lede">Where the project stands, stated plainly. Phase 0 is this page.</p>
+        <div class="road">
+          <div class="road-item">
+            <div class="phase">PHASE 0<span class="st">in progress — now</span></div>
+            <div>
+              <h3>Concept &amp; public design</h3>
+              <p>This website, the litepaper, and the in-browser demos. Goal: get the model
+              criticized by people who know more than us before any code hardens.</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="phase">PHASE 1<span class="st">planned</span></div>
+            <div>
+              <h3>Browser runtime prototype</h3>
+              <p>A real interaction-net reducer running in the browser, executing small
+              AEVUM programs end-to-end — the grown-up version of Demo A — with states
+              exportable as content hashes.</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="phase">PHASE 2<span class="st">planned</span></div>
+            <div>
+              <h3>Testnet mesh</h3>
+              <p>A public peer network with gossip replication, signed interactions, and
+              hash-based identities. Demo B, but with real nodes run by strangers.</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="phase">PHASE 3<span class="st">planned</span></div>
+            <div>
+              <h3>Incentives &amp; mainnet</h3>
+              <p>Storage and serving fees switched on, token parameters published for review
+              first, then — only if the testnet proves the model — a mainnet launch.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="f-in">
+        <p><b>AEVUM</b> is an independent concept-stage project, and no AEVUM token exists
+        yet. Anything on this page beyond the two browser demos is a design proposal, not a
+        shipped product.</p>
+        <p class="mono" style="font-size:12.5px;">AEVUM · aevum — an age that does not end · litepaper v0.1 · December 2026</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ================= tabs ================= */
+      (function () {
+        var tabs = [
+          { btn: document.getElementById('tab-reduce'), pane: document.getElementById('pane-reduce') },
+          { btn: document.getElementById('tab-mesh'), pane: document.getElementById('pane-mesh') }
+        ];
+        tabs.forEach(function (t, i) {
+          t.btn.addEventListener('click', function () {
+            tabs.forEach(function (o, j) {
+              o.btn.setAttribute('aria-selected', j === i ? 'true' : 'false');
+              o.pane.hidden = j !== i;
+            });
+          });
+        });
+      })();
+
+      /* ================= Demo A: lambda reducer ================= */
+      (function () {
+        var N = function (v) { return { t: 'num', v: v }; };
+        var V = function (name) { return { t: 'var', name: name }; };
+        var L = function (p, b) { return { t: 'lam', p: p, b: b }; };
+        var A = function (f, a) { return { t: 'app', f: f, a: a }; };
+        var B = function (op, l, r) { return { t: 'bin', op: op, l: l, r: r }; };
+        var clone = function (x) { return JSON.parse(JSON.stringify(x)); };
+
+        var PRESETS = {
+          double: function () { return A(L('x', B('+', V('x'), V('x'))), N(21)); },
+          twice: function () {
+            var twice = L('f', L('x', A(V('f'), A(V('f'), V('x')))));
+            var triple = L('n', B('×', V('n'), N(3)));
+            return A(A(twice, triple), N(5));
+          },
+          hyp: function () {
+            var f = L('a', L('b', B('+', B('×', V('a'), V('a')), B('×', V('b'), V('b')))));
+            return A(A(f, N(3)), N(4));
+          }
+        };
+
+        function freeVars(t, acc) {
+          acc = acc || {};
+          if (t.t === 'var') acc[t.name] = true;
+          else if (t.t === 'lam') { var inner = {}; freeVars(t.b, inner); delete inner[t.p]; Object.keys(inner).forEach(function (k) { acc[k] = true; }); }
+          else if (t.t === 'app') { freeVars(t.f, acc); freeVars(t.a, acc); }
+          else if (t.t === 'bin') { freeVars(t.l, acc); freeVars(t.r, acc); }
+          return acc;
+        }
+        var freshCounter = 0;
+        function subst(t, name, repl) {
+          if (t.t === 'num') return t;
+          if (t.t === 'var') return t.name === name ? clone(repl) : t;
+          if (t.t === 'app') return A(subst(t.f, name, repl), subst(t.a, name, repl));
+          if (t.t === 'bin') return B(t.op, subst(t.l, name, repl), subst(t.r, name, repl));
+          if (t.t === 'lam') {
+            if (t.p === name) return t;
+            var fv = freeVars(repl);
+            if (fv[t.p]) {
+              var np = t.p + (++freshCounter);
+              var renamed = subst(t.b, t.p, V(np));
+              return L(np, subst(renamed, name, repl));
+            }
+            return L(t.p, subst(t.b, name, repl));
+          }
+          return t;
+        }
+        function prec(t) {
+        if (t.t === 'bin') return t.op === '+' ? 1 : 2;
+        if (t.t === 'app') return 4;
+        if (t.t === 'lam') return 0;
+        return 5;
+      }
+        function show(t, ctx) {
+          ctx = ctx || 0;
+          var s;
+          if (t.t === 'num') s = String(t.v);
+          else if (t.t === 'var') s = t.name.replace(/\d+$/, '');
+          else if (t.t === 'lam') s = 'λ' + t.p.replace(/\d+$/, '') + '. ' + show(t.b, 0);
+          else if (t.t === 'app') s = show(t.f, 4) + ' ' + show(t.a, 5);
+          else s = show(t.l, prec(t)) + ' ' + t.op + ' ' + show(t.r, prec(t) + 1);
+          if (prec(t) < ctx) s = '(' + s + ')';
+          return s;
+        }
+        function step(t) {
+          if (t.t === 'app') {
+            if (t.f.t === 'lam') {
+              return { term: subst(t.f.b, t.f.p, t.a), note: '<b>β-interaction</b> — function meets argument: substitute ' + t.f.p.replace(/\d+$/, '') + ' := ' + show(t.a, 0) };
+            }
+            var sf = step(t.f);
+            if (sf) return { term: A(sf.term, t.a), note: sf.note };
+            var sa = step(t.a);
+            if (sa) return { term: A(t.f, sa.term), note: sa.note };
+            return null;
+          }
+          if (t.t === 'bin') {
+            if (t.l.t === 'num' && t.r.t === 'num') {
+              var v = t.op === '+' ? t.l.v + t.r.v : t.l.v * t.r.v;
+              return { term: N(v), note: '<b>arithmetic interaction</b> — ' + t.l.v + ' ' + t.op + ' ' + t.r.v + ' = ' + v };
+            }
+            var sl = step(t.l);
+            if (sl) return { term: B(t.op, sl.term, t.r), note: sl.note };
+            var sr = step(t.r);
+            if (sr) return { term: B(t.op, t.l, sr.term), note: sr.note };
+            return null;
+          }
+          if (t.t === 'lam') {
+            var sb = step(t.b);
+            if (sb) return { term: L(t.p, sb.term), note: sb.note };
+            return null;
+          }
+          return null;
+        }
+
+        var screen = document.getElementById('termScreen');
+        var note = document.getElementById('stepNote');
+        var countEl = document.getElementById('stepCount');
+        var btnStep = document.getElementById('btnStep');
+        var btnRun = document.getElementById('btnRun');
+        var btnReset = document.getElementById('btnResetTerm');
+        var current = 'double', term = null, steps = 0, timer = null, finished = false;
+
+        function render() {
+          if (finished) {
+            screen.innerHTML = '<div><span class="done">= ' + show(term, 0) + '</span><br><span style="font-size:.82em;color:var(--code-dim)">■ normal form — nothing left to interact</span></div>';
+          } else {
+            screen.textContent = show(term, 0);
+          }
+          countEl.textContent = steps;
+          btnStep.disabled = finished;
+        }
+        function doStep() {
+          if (finished) return false;
+          var s = step(term);
+          if (!s) {
+            finished = true;
+            note.innerHTML = 'Reduction complete in <b>' + steps + ' interactions</b>. On AEVUM, each of these steps could have run on a different peer — the result is the same.';
+            render();
+            return false;
+          }
+          term = s.term; steps++;
+          note.innerHTML = s.note;
+          if (!step(term)) {
+            finished = true;
+            note.innerHTML = s.note + ' — and that was the last one. <b>' + steps + ' interactions</b> total.';
+          }
+          render();
+          return true;
+        }
+        function stopRun() {
+          if (timer) { clearInterval(timer); timer = null; btnRun.textContent = 'Run'; }
+        }
+        function reset(name) {
+          stopRun();
+          current = name;
+          term = PRESETS[name]();
+          steps = 0; finished = false;
+          note.innerHTML = 'Press <b>Step</b> to fire the next interaction.';
+          render();
+        }
+        btnStep.addEventListener('click', function () { stopRun(); doStep(); });
+        btnRun.addEventListener('click', function () {
+          if (timer) { stopRun(); return; }
+          if (finished) reset(current);
+          btnRun.textContent = 'Pause';
+          timer = setInterval(function () { if (!doStep()) stopRun(); }, 650);
+        });
+        btnReset.addEventListener('click', function () { reset(current); });
+        document.querySelectorAll('[data-preset]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            document.querySelectorAll('[data-preset]').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+            chip.setAttribute('aria-pressed', 'true');
+            reset(chip.getAttribute('data-preset'));
+          });
+        });
+        reset('double');
+      })();
+
+      /* ================= Demo B: mesh simulator ================= */
+      (function () {
+        function hashStr(s) {
+          var h = 0x811c9dc5;
+          for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+          return ('0000000' + h.toString(16)).slice(-8);
+        }
+        var REGIONS = ['Jakarta', 'Singapore', 'Tokyo', 'Frankfurt', 'Oregon', 'São Paulo'];
+        var truth = { counter: 0, entries: [], log: 0 };
+        var served = 0;
+        var peers = REGIONS.map(function (r, i) {
+          return { id: i, name: 'peer-' + (i + 1), region: r, online: true, copy: { counter: 0, entries: [], log: 0 } };
+        });
+
+        var grid = document.getElementById('peerGrid');
+        var logEl = document.getElementById('meshLog');
+        var statusEl = document.getElementById('appStatus');
+        var onlineEl = document.getElementById('peersOnline');
+        var servedEl = document.getElementById('servedCount');
+        var counterEl = document.getElementById('bigCounter');
+        var guestEl = document.getElementById('guestbook');
+        var truthHashEl = document.getElementById('truthHash');
+        var btnInc = document.getElementById('btnInc');
+        var btnResetC = document.getElementById('btnResetCounter');
+        var btnSign = document.getElementById('btnSign');
+        var guestInput = document.getElementById('guestInput');
+        var logLines = [];
+
+        function stateHash(st) { return '#' + hashStr(JSON.stringify(st)); }
+        function log(msg, cls) {
+          var time = new Date().toLocaleTimeString('en-GB');
+          logLines.push('<div><span class="lt">' + time + '</span> ' + (cls ? '<span class="' + cls + '">' + msg + '</span>' : msg) + '</div>');
+          if (logLines.length > 40) logLines.shift();
+          logEl.innerHTML = logLines.join('');
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+        function onlinePeers() { return peers.filter(function (p) { return p.online && p.copy; }); }
+        function anyCopy() { return peers.some(function (p) { return !!p.copy; }); }
+
+        function renderPeers() {
+          grid.innerHTML = '';
+          peers.forEach(function (p) {
+            var div = document.createElement('div');
+            div.className = 'peer' + (p.online ? '' : ' off');
+            var stateTxt = !p.copy ? 'wiped' : (p.copy.log === truth.log ? stateHash(p.copy) : stateHash(p.copy) + ' (stale)');
+            div.innerHTML =
+              '<div class="p-head"><span class="dot"></span><span class="p-name">' + p.name + '</span>' +
+              '<span class="p-region">' + p.region + '</span></div>' +
+              '<dl><dt>status</dt><dd>' + (p.online ? 'online' : 'offline') + '</dd>' +
+              '<dt>state</dt><dd>' + stateTxt + '</dd>' +
+              '<dt>counter</dt><dd>' + (p.copy ? p.copy.counter : '—') + '</dd>' +
+              '<dt>entries</dt><dd>' + (p.copy ? p.copy.entries.length : '—') + '</dd></dl>' +
+              '<div class="p-actions">' +
+              '<button class="mini-btn" data-act="toggle" data-id="' + p.id + '">' + (p.online ? 'Take offline' : 'Bring online') + '</button>' +
+              '<button class="mini-btn danger" data-act="wipe" data-id="' + p.id + '"' + (p.copy ? '' : ' disabled') + '>Wipe copy</button>' +
+              '</div>';
+            grid.appendChild(div);
+          });
+          grid.querySelectorAll('button[data-act]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var p = peers[Number(b.getAttribute('data-id'))];
+              if (b.getAttribute('data-act') === 'toggle') togglePeer(p);
+              else wipePeer(p);
+            });
+          });
+        }
+        function renderApp() {
+          var alive = onlinePeers().length > 0;
+          var exists = anyCopy();
+          counterEl.textContent = truth.counter;
+          truthHashEl.textContent = stateHash(truth);
+          if (!exists) {
+            statusEl.textContent = 'GONE — every copy was wiped';
+            statusEl.className = 'lost';
+          } else if (alive) {
+            statusEl.textContent = 'ALIVE';
+            statusEl.className = 'alive';
+          } else {
+            statusEl.textContent = 'DORMANT — state survives on offline peers';
+            statusEl.className = 'dormant';
+          }
+          onlineEl.textContent = peers.filter(function (p) { return p.online; }).length + ' / ' + peers.length;
+          servedEl.textContent = served;
+          btnInc.disabled = !alive;
+          btnResetC.disabled = !alive;
+          btnSign.disabled = !alive;
+          guestInput.disabled = !alive;
+          if (truth.entries.length === 0) {
+            guestEl.innerHTML = '<li class="empty">No signatures yet. Yours could outlive us all.</li>';
+          } else {
+            guestEl.innerHTML = truth.entries.map(function (e) {
+              return '<li><span>“' + e.text.replace(/</g, '&lt;') + '”</span><span class="sig">sig ' + e.sig + '</span></li>';
+            }).join('');
+          }
+          renderPeers();
+        }
+        function interact(kind, payload) {
+          var servers = onlinePeers();
+          if (!servers.length) return;
+          var server = servers[Math.floor(Math.random() * servers.length)];
+          if (kind === 'inc') truth.counter++;
+          if (kind === 'reset') truth.counter = 0;
+          if (kind === 'sign') truth.entries.push(payload);
+          truth.log++;
+          served++;
+          log(server.name + ' (' + server.region + ') reduced interaction #' + truth.log + ' → new state ' + stateHash(truth), 'ok');
+          peers.forEach(function (p) {
+            if (p.online && p.copy) p.copy = JSON.parse(JSON.stringify(truth));
+          });
+          var stale = peers.filter(function (p) { return p.copy && p.copy.log !== truth.log; }).length;
+          if (stale) log('gossip: state replicated to online peers; ' + stale + ' peer(s) still stale');
+          renderApp();
+        }
+        function togglePeer(p) {
+          p.online = !p.online;
+          if (!p.online) {
+            log(p.name + ' (' + p.region + ') went offline — its copy is frozen at ' + (p.copy ? stateHash(p.copy) : '∅'), 'warn');
+          } else if (!p.copy) {
+            var donor = onlinePeers()[0];
+            if (donor) {
+              p.copy = JSON.parse(JSON.stringify(truth));
+              log(p.name + ' (' + p.region + ') back online with no copy — full state fetched from ' + donor.name + ' → ' + stateHash(p.copy), 'ok');
+            } else {
+              log(p.name + ' back online but holds no copy, and no peer can serve one yet', 'warn');
+            }
+          } else if (p.copy.log !== truth.log) {
+            var missed = truth.log - p.copy.log;
+            p.copy = JSON.parse(JSON.stringify(truth));
+            log(p.name + ' (' + p.region + ') back online — caught up on ' + missed + ' missed interaction(s) → ' + stateHash(p.copy), 'ok');
+          } else {
+            log(p.name + ' (' + p.region + ') back online — already up to date');
+          }
+          renderApp();
+        }
+        function wipePeer(p) {
+          if (!p.copy) return;
+          p.copy = null;
+          log(p.name + ' (' + p.region + ') wiped its copy of the app state', 'warn');
+          if (!anyCopy()) {
+            truth = { counter: 0, entries: [], log: 0 };
+            log('the last copy is gone. The Eternal Counter has ceased to exist — immortality requires at least one keeper.', 'warn');
+          }
+          renderApp();
+        }
+
+        btnInc.addEventListener('click', function () { interact('inc'); });
+        btnResetC.addEventListener('click', function () { interact('reset'); });
+        function doSign() {
+          var text = guestInput.value.trim() || 'gm';
+          var entry = { text: text, sig: '#' + hashStr(text + '|' + truth.log + '|' + Date.now()) };
+          guestInput.value = '';
+          interact('sign', entry);
+        }
+        btnSign.addEventListener('click', doSign);
+        guestInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSign(); });
+
+        log('mesh booted — 6 peers hold the Eternal Counter at ' + stateHash(truth), 'ok');
+        renderApp();
+      })();
+
+      /* ================= litepaper download ================= */
+      (function () {
+        var lines = [
+          '# AEVUM: A Peer-to-Peer Computer for Software That Never Dies',
+          '',
+          'Litepaper v0.1 — Concept Draft — December 2026',
+          '',
+          '## Abstract',
+          '',
+          'Applications today are tenants: they live on servers owned by someone else and die when that arrangement ends. AEVUM is a proposal for the opposite arrangement — a peer-to-peer computer in which applications are pure functions, replicated across many independent peers, advanced by signed interactions, and identified by the hash of their state. Because an application\'s state is a self-contained expression, any peer holding a copy can continue it; because interactions are deterministic, all peers converge on the same state without mining, staking, or a consensus lottery. Signatures use hash-based, post-quantum schemes so that software deployed today remains verifiable in the quantum era.',
+          '',
+          '## 1. The problem: rented computers',
+          '',
+          'The default way to publish software is to rent a computer and keep paying. This creates a single point of failure with a billing address: when the company folds, the product is sunsetted, or the account is closed, the application disappears — along with its users\' data and workflows. Blockchains solved a version of this problem for ledgers, but at the cost of global consensus on every transaction and cryptography with a known expiry date. Most applications need neither. They need a way to be published the way documents are published: copied, mirrored, and kept alive by whoever finds them valuable.',
+          '',
+          '## 2. Design principles',
+          '',
+          '- **Programs are values.** An application is a pure function from (state, message) to (reply, next state). Its whole being can be hashed, copied, and audited.',
+          '- **No privileged hosts.** Any peer can store, serve, and advance any application. The author has no special powers after publication — no admin key, no kill switch.',
+          '- **Determinism over consensus.** If computation is deterministic, peers don\'t vote on results; they check them. Ordering of interactions is established by the application\'s own signed interaction chain.',
+          '- **Post-quantum from day one.** Identity and authorization use hash-based signatures only. There is no elliptic-curve cryptography anywhere in the stack to retire later.',
+          '- **Survival is the metric.** An application is alive iff at least one peer holds its current state and is willing to serve it.',
+          '',
+          '## 3. The runtime: interaction nets',
+          '',
+          'AEVUM programs compile to interaction nets, a graph-rewriting model of computation in which evaluation proceeds by local interactions between connected nodes. Interaction nets are confluent (the order of independent interactions does not change the result), inherently parallel (disjoint parts of the graph reduce simultaneously, with no locks and no coordination), and admit optimal reduction for a large class of programs — shared work is never duplicated. A computation is therefore not a process running on a machine; it is a graph that any machine can pick up and keep reducing.',
+          '',
+          '## 4. The network: replication without a center',
+          '',
+          'Peers discover each other through a gossip layer and replicate application states under their content hashes. Publishing an application means releasing its initial state and its code hash; interacting with it means sending a signed message to any peer that holds it. That peer reduces the interaction, records it in the application\'s hash-chained interaction log, and gossips the new state. Peers that were offline reconcile by comparing log heads and fetching what they missed. Storage is voluntary and reputational in the first design: peers keep what they use and what they are paid to keep.',
+          '',
+          '## 5. Identity: hash-based signatures',
+          '',
+          'Every author and every interaction is authorized by a hash-based signature in the Lamport/Winternitz family, built from a single hash function and nothing else. These schemes were described in 1979, are well understood, and their security rests on the preimage resistance of the hash function — a property not known to be weakened by quantum algorithms beyond a quadratic speedup, which larger hash outputs absorb. Keys are organized in Merkle trees so that a single published root can authorize many one-time signatures. The trade-off is larger signatures and stateful key management; we accept both.',
+          '',
+          '## 6. Incentives and the AEVUM token',
+          '',
+          'Peers that store and serve applications spend real resources, and a durable network must pay for them. The intended design: users pay small fees, in the network\'s token, for interactions and for continued storage of their applications\' states; peers earn those fees by verifiably holding state and serving reductions. No AEVUM token has been launched. Supply, distribution, and fee parameters will be published for review before any launch, and nothing in this paper should be read as an offer or a promise of returns.',
+          '',
+          '## 7. Limitations and open problems',
+          '',
+          '- **Ordering conflicts.** Two interactions submitted simultaneously to different peers can fork an application\'s log. Deterministic merge rules handle many cases, but general applications may need an ordering service.',
+          '- **Garbage.** A network that never forgets will fill with abandoned state. Rent-based expiry for unpinned state, with archival by any volunteer, is the current direction.',
+          '- **Privacy.** Replicated state is public state. Confidential applications need encryption layers this paper does not specify.',
+          '- **Key loss.** An author who loses their keys loses authorship — there is no recovery desk, by design.',
+          '',
+          '## 8. Conclusion',
+          '',
+          'AEVUM asks a small question with large consequences: what if publishing software worked like publishing a book — print it once, and let a thousand libraries keep it alive? Pure functions make applications copyable; interaction nets make them continuable by anyone; hash-based signatures make them verifiable forever. The remaining work is engineering and incentives.',
+          '',
+          '---',
+          '',
+          'AEVUM is an independent concept-stage project. No AEVUM token exists yet.'
+        ];
+        document.getElementById('btnDownloadPaper').addEventListener('click', function () {
+          var blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'aevum-litepaper-v0.1.md';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        });
+      })();
+    </script>
+  </body>
+</html>
